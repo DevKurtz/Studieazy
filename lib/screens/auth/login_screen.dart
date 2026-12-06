@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../providers/auth_provider.dart';
 import '../../widgets/responsive_layout.dart';
 import '../../widgets/sweet_alert_dialog.dart';
+import '../../widgets/auth_theme_toggle.dart';
 import '../../l10n/app_localizations.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -1157,6 +1158,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: const AuthThemeToggle(),
+                                ),
+                                const SizedBox(height: 12),
                                 RichText(
                                   text: TextSpan(
                                     children: [
@@ -1249,6 +1255,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: const AuthThemeToggle(),
+                        ),
+                        const SizedBox(height: 8),
                         // Logo
                         Container(
                           width: 100,

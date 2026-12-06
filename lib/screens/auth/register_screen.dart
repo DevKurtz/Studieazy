@@ -6,16 +6,14 @@ import 'package:go_router/go_router.dart';
 import '../../providers/auth_provider.dart';
 import '../../widgets/responsive_layout.dart';
 import '../../widgets/legal_policy_dialog.dart';
+import '../../widgets/auth_theme_toggle.dart';
 import '../../l10n/app_localizations.dart';
 
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
 const _kPrimary = Color(0xFF5C4EE8);
-const _kPrimaryLight = Color(0xFFEEECFF);
 const _kBg = Color(0xFFF5F5FF);
-const _kTextDark = Color(0xFF1A1A2E);
-const _kTextGrey = Color(0xFF8E8EA9);
 
 // ─── Main Widget ─────────────────────────────────────────────────────────────
 
@@ -352,8 +350,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      backgroundColor: _kBg,
+      backgroundColor: isDark ? const Color(0xFF0F172A) : _kBg,
       body: Stack(
         children: [
           // Decorative blobs
@@ -418,7 +417,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
                     width: 36,
                     height: 36,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
                         BoxShadow(
@@ -428,8 +427,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
                         ),
                       ],
                     ),
-                    child: const Icon(Icons.arrow_back_ios_new_rounded,
-                        size: 16, color: _kTextDark),
+                    child: Icon(Icons.arrow_back_ios_new_rounded,
+                        size: 16, color: Theme.of(context).colorScheme.onSurface),
                   ),
                 )
               else
@@ -438,14 +437,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
                 child: Text(
                   context.tr('create_account_btn'),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: _kTextDark,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
               ),
-              const SizedBox(width: 36),
+              const AuthThemeToggle(compact: true),
             ],
           ),
           const SizedBox(height: 16),
@@ -511,13 +510,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
         children: [
           Text(
             'Already have an account? ',
-            style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
+            style: TextStyle(
+              fontSize: 14,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
           GestureDetector(
             onTap: () => context.go('/login'),
             child: Text(
               context.tr('sign_in'),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
                 color: _kPrimary,
@@ -563,19 +565,19 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
           ),
         ),
         const SizedBox(height: 32),
-        const Text(
+        Text(
           "Let's get started!",
           style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.bold,
-            color: _kTextDark,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
         ),
         const SizedBox(height: 12),
         RichText(
           textAlign: TextAlign.center,
-          text: const TextSpan(
-            style: TextStyle(fontSize: 15, color: _kTextGrey, height: 1.5),
+          text: TextSpan(
+            style: TextStyle(fontSize: 15, color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5),
             children: [
               TextSpan(text: 'Create your account to start learning\nsmarter with '),
               TextSpan(
@@ -612,7 +614,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
@@ -637,7 +639,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
                             width: 36,
                             height: 36,
                             decoration: BoxDecoration(
-                              color: _kPrimaryLight,
+                              color: Theme.of(context).colorScheme.primaryContainer,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Icon(badges[j].$1, color: _kPrimary, size: 18),
@@ -646,10 +648,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
                           Expanded(
                             child: Text(
                               badges[j].$2,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
-                                color: _kTextDark,
+                                color: Theme.of(context).colorScheme.onSurface,
                               ),
                             ),
                           ),
@@ -667,18 +669,19 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
   // ── STEP 2 — Personal Information ─────────────────────────────────────────
 
   Widget _buildStep2() {
+    final colors = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 8),
-        const Text(
+        Text(
           'Personal Information',
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _kTextDark),
+          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: colors.onSurface),
         ),
         const SizedBox(height: 4),
-        const Text(
+        Text(
           'Tell us a bit about yourself!',
-          style: TextStyle(fontSize: 14, color: _kTextGrey),
+          style: TextStyle(fontSize: 14, color: colors.onSurfaceVariant),
         ),
         const SizedBox(height: 24),
         Container(
@@ -740,12 +743,21 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
   }
 
   Widget _buildDropdown() {
+    final colors = Theme.of(context).colorScheme;
     return DropdownButtonFormField<String>(
       initialValue: _selectedGrade,
-      style: const TextStyle(color: _kTextDark, fontSize: 14, fontWeight: FontWeight.w500),
-      dropdownColor: Colors.white,
+      style: TextStyle(color: colors.onSurface, fontSize: 14, fontWeight: FontWeight.w500),
+      dropdownColor: colors.surface,
       decoration: _fieldDecoration('Grade/Year Level (Optional)', Icons.menu_book_outlined),
-      items: _gradeLevels.map((g) => DropdownMenuItem(value: g, child: Text(g))).toList(),
+      iconEnabledColor: colors.onSurfaceVariant,
+      items: _gradeLevels
+          .map(
+            (g) => DropdownMenuItem(
+              value: g,
+              child: Text(g, style: TextStyle(color: colors.onSurface)),
+            ),
+          )
+          .toList(),
       onChanged: (v) => setState(() => _selectedGrade = v),
     );
   }
@@ -757,14 +769,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 8),
-        const Text(
+        Text(
           'Account Details',
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _kTextDark),
+          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
         ),
         const SizedBox(height: 4),
-        const Text(
+        Text(
           'Setup your account to continue',
-          style: TextStyle(fontSize: 14, color: _kTextGrey),
+          style: TextStyle(fontSize: 14, color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 24),
         Container(
@@ -777,13 +789,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
               children: [
                 // Email
                 Text(context.tr('email_label'),
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: _kTextDark)),
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface)),
                 const SizedBox(height: 8),
                 TextFormField(
                   controller: _emailController,
                   readOnly: widget.googleSetup,
                   keyboardType: TextInputType.emailAddress,
-                  style: const TextStyle(fontSize: 14, color: _kTextDark, fontWeight: FontWeight.w500),
+                  style: TextStyle(fontSize: 14, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w500),
                   decoration: _fieldDecoration('Enter your email', Icons.email_outlined),
                   validator: (v) {
                     if (v == null || v.trim().isEmpty) return 'Email is required';
@@ -797,19 +809,19 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
 
                 // Password
                 Text(context.tr('password_label'),
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: _kTextDark)),
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface)),
                 const SizedBox(height: 8),
                 TextFormField(
                   controller: _passwordController,
                   obscureText: _obscurePassword,
-                  style: const TextStyle(fontSize: 14, color: _kTextDark, fontWeight: FontWeight.w500),
+                  style: TextStyle(fontSize: 14, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w500),
                   onChanged: _onPasswordChanged,
                   decoration: _fieldDecoration('Create a password', Icons.lock_outline_rounded)
                       .copyWith(
                     suffixIcon: IconButton(
                       icon: Icon(
                         _obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                        color: _kTextGrey,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                         size: 20,
                       ),
                       onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
@@ -831,19 +843,19 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
                 const SizedBox(height: 16),
 
                 // Confirm Password
-                const Text('Confirm Password',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: _kTextDark)),
+                Text('Confirm Password',
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface)),
                 const SizedBox(height: 8),
                 TextFormField(
                   controller: _confirmPasswordController,
                   obscureText: _obscureConfirm,
-                  style: const TextStyle(fontSize: 14, color: _kTextDark, fontWeight: FontWeight.w500),
+                  style: TextStyle(fontSize: 14, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w500),
                   decoration: _fieldDecoration('Confirm your password', Icons.lock_outline_rounded)
                       .copyWith(
                     suffixIcon: IconButton(
                       icon: Icon(
                         _obscureConfirm ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                        color: _kTextGrey,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                         size: 20,
                       ),
                       onPressed: () => setState(() => _obscureConfirm = !_obscureConfirm),
@@ -893,11 +905,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
                         child: Wrap(
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
-                            const Text(
+                            Text(
                               'I agree to the ',
                               style: TextStyle(
                                 fontSize: 13,
-                                color: _kTextDark,
+                                color: Theme.of(context).colorScheme.onSurface,
                                 height: 1.4,
                               ),
                             ),
@@ -913,7 +925,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
                                     },
                                   );
                                 },
-                                child: const Text(
+                                child: Text(
                                   'Terms of Service & Privacy Policy',
                                   style: TextStyle(
                                     fontSize: 13,
@@ -952,15 +964,15 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: _kPrimaryLight,
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Password must contain:',
-            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _kTextDark),
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface),
           ),
           const SizedBox(height: 8),
           _PasswordCheck(label: 'At least 8 characters', passed: _hasMinLength),
@@ -982,20 +994,23 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
           width: 96,
           height: 96,
           decoration: BoxDecoration(
-            color: _kPrimaryLight,
+            color: Theme.of(context).colorScheme.primaryContainer,
             shape: BoxShape.circle,
           ),
           child: const Icon(Icons.mark_email_read_outlined, size: 44, color: _kPrimary),
         ),
         const SizedBox(height: 24),
-        const Text(
+        Text(
           'Enter Verification Code',
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _kTextDark),
+          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
         ),
         const SizedBox(height: 8),
         Text(
           'We sent a 6-digit code to',
-          style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
+          style: TextStyle(
+            fontSize: 14,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
         ),
         const SizedBox(height: 4),
         Row(
@@ -1003,16 +1018,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
           children: [
             Text(
               _emailController.text.trim(),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
-                color: _kTextDark,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
             const SizedBox(width: 6),
             GestureDetector(
               onTap: () => _goToStep(3),
-              child: const Text(
+              child: Text(
                 'Edit',
                 style: TextStyle(
                   fontSize: 13,
@@ -1044,7 +1059,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
                     Expanded(
                       child: Text(
                         _otpError!,
-                        style: const TextStyle(fontSize: 12, color: Colors.redAccent),
+                        style: TextStyle(fontSize: 12, color: Colors.redAccent),
                       ),
                     ),
                   ],
@@ -1070,7 +1085,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
           children: [
             Text(
               "Didn't receive the code? ",
-              style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+              style: TextStyle(
+                fontSize: 13,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
             GestureDetector(
               onTap: _canResend ? _resendOTP : null,
@@ -1103,16 +1121,18 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
         textAlign: TextAlign.center,
         keyboardType: TextInputType.number,
         maxLength: 1,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 22,
           fontWeight: FontWeight.bold,
-          color: _kTextDark,
+          color: Theme.of(context).colorScheme.onSurface,
         ),
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         decoration: InputDecoration(
           counterText: '',
           filled: true,
-          fillColor: const Color(0xFFF8F8FF),
+          fillColor: Theme.of(context).brightness == Brightness.dark
+              ? const Color(0xFF0F172A)
+              : const Color(0xFFF8F8FF),
           contentPadding: EdgeInsets.zero,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
@@ -1148,15 +1168,19 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
           child: Image.asset('assets/images/register_success.jpg', fit: BoxFit.contain),
         ),
         const SizedBox(height: 24),
-        const Text(
+        Text(
           'Account Created!',
-          style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: _kTextDark),
+          style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
         ),
         const SizedBox(height: 8),
         Text(
           'Your account has been created\nsuccessfully.',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 14, color: Colors.grey.shade600, height: 1.5),
+          style: TextStyle(
+            fontSize: 14,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            height: 1.5,
+          ),
         ),
         const SizedBox(height: 32),
 
@@ -1167,9 +1191,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 "What's Next?",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _kTextDark),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface),
               ),
               const SizedBox(height: 16),
               _NextItem(
@@ -1211,8 +1235,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
   // ── Shared UI helpers ─────────────────────────────────────────────────────
 
   BoxDecoration _cardDecoration() {
+    final colors = Theme.of(context).colorScheme;
     return BoxDecoration(
-      color: Colors.white,
+      color: colors.surface,
       borderRadius: BorderRadius.circular(20),
       boxShadow: [
         BoxShadow(
@@ -1239,8 +1264,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
       children: [
         Text(
           label,
-          style: const TextStyle(
-              fontSize: 13, fontWeight: FontWeight.w600, color: _kTextDark),
+          style: TextStyle(
+              fontSize: 13, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface),
         ),
         const SizedBox(height: 8),
         TextFormField(
@@ -1250,28 +1275,31 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen>
           maxLength: maxLength,
           decoration: _fieldDecoration(hint, icon),
           validator: validator,
-          style: const TextStyle(
-              fontSize: 14, color: _kTextDark, fontWeight: FontWeight.w500),
+          style: TextStyle(
+              fontSize: 14, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w500),
         ),
       ],
     );
   }
 
   InputDecoration _fieldDecoration(String hint, IconData icon) {
+    final colors = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final borderColor = colors.outlineVariant;
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: _kTextGrey, fontSize: 14),
+      hintStyle: TextStyle(color: colors.onSurfaceVariant, fontSize: 14),
       prefixIcon: Icon(icon, color: _kPrimary, size: 20),
       filled: true,
-      fillColor: const Color(0xFFF8F8FF),
+      fillColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8F8FF),
       counterText: '',
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: Colors.grey.shade300),
+        borderSide: BorderSide(color: borderColor),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: Colors.grey.shade300),
+        borderSide: BorderSide(color: borderColor),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
@@ -1330,7 +1358,7 @@ class _PrimaryButton extends StatelessWidget {
                 children: [
                   Text(
                     label,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   if (icon != null) ...[
                     const SizedBox(width: 8),
@@ -1362,7 +1390,7 @@ class _SecondaryButton extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
               fontSize: 16, fontWeight: FontWeight.bold, color: _kPrimary),
         ),
       ),
@@ -1399,7 +1427,7 @@ class _PasswordCheck extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: 12,
-              color: passed ? Colors.green.shade700 : _kTextGrey,
+              color: passed ? Colors.green.shade700 : Theme.of(context).colorScheme.onSurfaceVariant,
               fontWeight: passed ? FontWeight.w600 : FontWeight.normal,
             ),
           ),
@@ -1425,7 +1453,7 @@ class _NextItem extends StatelessWidget {
           width: 40,
           height: 40,
           decoration: BoxDecoration(
-            color: _kPrimaryLight,
+            color: Theme.of(context).colorScheme.primaryContainer,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(icon, color: _kPrimary, size: 20),
@@ -1436,11 +1464,15 @@ class _NextItem extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(title,
-                  style: const TextStyle(
-                      fontSize: 14, fontWeight: FontWeight.bold, color: _kTextDark)),
+                  style: TextStyle(
+                      fontSize: 14, fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onSurface)),
               const SizedBox(height: 2),
               Text(subtitle,
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600, height: 1.4)),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    height: 1.4,
+                  )),
             ],
           ),
         ),
