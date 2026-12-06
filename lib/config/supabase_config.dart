@@ -9,4 +9,7 @@ class SupabaseConfig {
       String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 
   static bool get isConfigured => publishableKey.isNotEmpty;
+
+  /// Quiz records stay in Firestore; Supabase is only used for the AI function.
+  static const bool quizStorageEnabled = false;
 }

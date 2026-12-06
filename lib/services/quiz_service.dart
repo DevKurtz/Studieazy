@@ -31,7 +31,7 @@ class QuizService {
       category: category,
     );
 
-    if (SupabaseConfig.isConfigured) {
+    if (SupabaseConfig.quizStorageEnabled && SupabaseConfig.isConfigured) {
       try {
         await _supabase.saveQuizOnly(quiz);
         return quiz;
@@ -45,7 +45,7 @@ class QuizService {
 
   /// Saves a quiz that was already created locally (preserves the local ID).
   Future<void> saveQuiz(QuizModel quiz) async {
-    if (SupabaseConfig.isConfigured) {
+    if (SupabaseConfig.quizStorageEnabled && SupabaseConfig.isConfigured) {
       try {
         await _supabase.saveQuizOnly(quiz);
         return;
@@ -58,7 +58,7 @@ class QuizService {
 
   /// Saves a question that was already created locally and updates quiz metadata.
   Future<void> saveQuestion(QuestionModel question) async {
-    if (SupabaseConfig.isConfigured) {
+    if (SupabaseConfig.quizStorageEnabled && SupabaseConfig.isConfigured) {
       try {
         await _supabase.saveQuestion(question);
         return;
@@ -96,7 +96,7 @@ class QuizService {
     QuizModel quiz,
     List<QuestionModel> questions,
   ) async {
-    if (SupabaseConfig.isConfigured) {
+    if (SupabaseConfig.quizStorageEnabled && SupabaseConfig.isConfigured) {
       try {
         await _supabase.saveQuiz(quiz, questions);
         return;
@@ -136,7 +136,7 @@ class QuizService {
       createdAt: DateTime.now(),
     );
 
-    if (SupabaseConfig.isConfigured) {
+    if (SupabaseConfig.quizStorageEnabled && SupabaseConfig.isConfigured) {
       try {
         await _supabase.saveQuestion(question);
         return question;
@@ -171,7 +171,7 @@ class QuizService {
     String? description,
     String? category,
   }) async {
-    if (SupabaseConfig.isConfigured) {
+    if (SupabaseConfig.quizStorageEnabled && SupabaseConfig.isConfigured) {
       try {
         await _supabase.updateQuiz(
           quizId: quizId, title: title, description: description, category: category,
@@ -213,7 +213,7 @@ class QuizService {
     String? questionType,
     String? imageUrl,
   }) async {
-    if (SupabaseConfig.isConfigured) {
+    if (SupabaseConfig.quizStorageEnabled && SupabaseConfig.isConfigured) {
       try {
         return await _supabase.updateQuestionFields(
           questionId: questionId,
@@ -254,7 +254,7 @@ class QuizService {
 
   // Delete question
   Future<void> deleteQuestion(String questionId) async {
-    if (SupabaseConfig.isConfigured) {
+    if (SupabaseConfig.quizStorageEnabled && SupabaseConfig.isConfigured) {
       try {
         await _supabase.deleteQuestion(questionId);
         return;
@@ -281,7 +281,7 @@ class QuizService {
 
   // Delete quiz
   Future<void> deleteQuiz(String quizId) async {
-    if (SupabaseConfig.isConfigured) {
+    if (SupabaseConfig.quizStorageEnabled && SupabaseConfig.isConfigured) {
       try {
         await _supabase.deleteQuiz(quizId);
         return;
@@ -303,7 +303,7 @@ class QuizService {
 
   // Get user's quizzes from Firestore
   Future<List<QuizModel>> getUserQuizzes(String userId) async {
-    if (SupabaseConfig.isConfigured) {
+    if (SupabaseConfig.quizStorageEnabled && SupabaseConfig.isConfigured) {
       try {
         final prefs = await SharedPreferences.getInstance();
         final migrationKey = 'supabase_quizzes_migrated_$userId';
@@ -361,7 +361,7 @@ class QuizService {
   /// Emits quiz changes as they are committed by other clients.
   /// Firestore and Supabase subscriptions use the same model contract.
   Stream<List<QuizModel>> watchUserQuizzes(String userId) async* {
-    if (SupabaseConfig.isConfigured) {
+    if (SupabaseConfig.quizStorageEnabled && SupabaseConfig.isConfigured) {
       try {
         await for (final quizzes in _supabase.watchUserQuizzes(userId)) {
           yield quizzes;
@@ -406,7 +406,7 @@ class QuizService {
 
   // Get quiz with questions from Firestore
   Future<(QuizModel?, List<QuestionModel>)> getQuizWithQuestions(String quizId, {String? userId}) async {
-    if (SupabaseConfig.isConfigured) {
+    if (SupabaseConfig.quizStorageEnabled && SupabaseConfig.isConfigured) {
       try {
         if (userId == null) throw StateError('User ID required for Supabase quiz access.');
         return await _supabase.getQuizWithQuestions(quizId, userId);
@@ -449,7 +449,7 @@ class QuizService {
 
   // Update quiz statistics after study session
   Future<void> updateQuizStats(String quizId, int score, int totalQuestions, {String? userId}) async {
-    if (SupabaseConfig.isConfigured) {
+    if (SupabaseConfig.quizStorageEnabled && SupabaseConfig.isConfigured) {
       try {
         if (userId == null) throw StateError('User ID required for Supabase quiz access.');
         await _supabase.updateQuizStats(quizId, score, totalQuestions, userId);
